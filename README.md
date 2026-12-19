@@ -1,21 +1,21 @@
 # falcon-cql-hunts
 
-**466 copy-ready CrowdStrike Falcon hunting queries (CQL) built from public threat reports: exploited CVEs, edge-appliance intrusions, identity abuse, and active malware TTPs.**
+**Copy-ready CrowdStrike Falcon hunting queries (CQL) built from public threat reports: exploited CVEs, edge-appliance intrusions, identity abuse, and active malware TTPs.**
 Every hunt is one hypothesis in one file, with its source report, MITRE ATT&CK mapping, tuning and false-positive notes, and triage steps.
 
-[![466 CQL Hunts](https://img.shields.io/badge/CQL_hunts-466-e01e2b)](INDEX.md)
+[![Live Hunt Browser](https://img.shields.io/badge/Hunt_browser-live-e01e2b)](https://krlplm.github.io/falcon-cql-hunts/)
 [![CrowdStrike Falcon / LogScale](https://img.shields.io/badge/CrowdStrike_Falcon-LogScale_CQL-111827)](docs/CQL-REFERENCE.md)
 [![MITRE ATT&CK Mapped](https://img.shields.io/badge/MITRE_ATT%26CK-mapped-1f6feb)](INDEX.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-8250df)](CONTRIBUTING.md)
 
-**[Hunt index](INDEX.md)** · **[Hunt browser](docs/index.html)** · **[CQL reference](docs/CQL-REFERENCE.md)** · **[Contributing](CONTRIBUTING.md)**
+**[Live hunt browser](https://krlplm.github.io/falcon-cql-hunts/)** · **[Hunt index](INDEX.md)** · **[CQL reference](docs/CQL-REFERENCE.md)** · **[Contributing](CONTRIBUTING.md)**
 
 > These are hunting leads, not tuned detections. They are read-only and have not been run in your tenant. Check event and field availability in the Falcon Event Data Dictionary, baseline normal behaviour, and tune before you alert on anything.
 
 ## Why this repo?
 
-- **Built from real reporting.** The hunts come from public threat-intelligence reports published between October and December 2026, covering exploited CVEs (PHP2Shell, React2Keys, NemesIIS, SAP, Cisco ASA/FTD and others), edge and remote-access appliances, Entra ID abuse, and malware campaigns such as ClickFix, stealers, loaders and ransomware.
+- **Built from real reporting.** The hunts are derived from public threat-intelligence reports covering exploited CVEs (PHP2Shell, React2Keys, NemesIIS, SAP, Cisco ASA/FTD and others), edge and remote-access appliances, Entra ID abuse, and malware campaigns such as ClickFix, stealers, loaders and ransomware.
 - **Every hunt carries its context.** Each file lists the source report, ATT&CK techniques, CVEs, platform and data sources, plus tuning and false-positive guidance, validation steps, triage pivots and known limitations. You can judge a hit without going back to the original article.
 - **IOC and behaviour kept apart.** Reported indicators are labelled separately from generic behavioural patterns, so you know whether a hit is a known-bad match or a lead that needs investigation.
 - **A CQL reference you can use on its own.** [`docs/CQL-REFERENCE.md`](docs/CQL-REFERENCE.md) covers LogScale/CQL syntax, the Falcon event and field model, query pitfalls and review lessons, whether or not you use the hunts.
@@ -24,12 +24,12 @@ Every hunt is one hypothesis in one file, with its source report, MITRE ATT&CK m
 
 | I want to... | Use |
 |---|---|
+| Search by keyword, CVE, ATT&CK technique or text inside the CQL | [Live hunt browser](https://krlplm.github.io/falcon-cql-hunts/) (`docs/index.html`) |
 | Browse everything, grouped by category | [`INDEX.md`](INDEX.md) |
-| Search by keyword, CVE, ATT&CK technique or text inside the CQL | Hunt browser: [`docs/index.html`](docs/index.html) |
 | Search from the terminal | `python3 scripts/search.py <term>` |
 | Look in a folder | [`hunts/`](hunts/) |
 
-**Hunt browser.** Enable GitHub Pages for this repository with the source set to the `/docs` folder, and the interactive hunt browser becomes available as a live page. It searches titles, CVEs, ATT&CK IDs, descriptions and the CQL itself, filters by category, and shows each query with a copy button. Until Pages is enabled, you can open `docs/index.html` through a local web server (`python3 -m http.server` from the repo root, then visit `/docs/`).
+**Hunt browser.** Open the [live hunt browser](https://krlplm.github.io/falcon-cql-hunts/) to search titles, CVEs, ATT&CK IDs, descriptions and the CQL itself, filter by category, and copy any query in one click. For offline use, run `python3 -m http.server` from the repo root and visit `/docs/`.
 
 **Command line.** `scripts/search.py` uses only the Python standard library:
 
@@ -40,17 +40,16 @@ python3 scripts/search.py --category identity-cloud --attack T1528 --show
 
 ## Categories
 
-| Category | Folder | Hunts | What it covers |
-|---|---|---:|---|
-| CVE exploitation | [`hunts/cve/`](hunts/cve/) | 109 | Hunts tied to a specific CVE or exploited product vulnerability. |
-| Windows | [`hunts/windows/`](hunts/windows/) | 166 | Windows endpoint hunts: LOLBins, PowerShell, persistence, credential access, ransomware and logon abuse. |
-| Linux & macOS | [`hunts/linux-macos/`](hunts/linux-macos/) | 19 | Hunts scoped to Linux and/or macOS: shells, cron, SSH, persistence and containers. |
-| Identity & cloud | [`hunts/identity-cloud/`](hunts/identity-cloud/) | 26 | Entra ID, OAuth apps, device-code phishing, sign-in and audit telemetry, and identity servers such as Apereo CAS. |
-| Network & edge | [`hunts/network-edge/`](hunts/network-edge/) | 62 | Firewalls, VPN gateways, remote-support and remote-access appliances, vCenter/ESXi, Exchange/OWA, ICS controllers, and WAF/proxy logs. |
-| Malware & TTPs | [`hunts/malware-ttps/`](hunts/malware-ttps/) | 84 | Cross-platform hunts for malware families, loaders, stealers, ransomware, phishing campaigns and actor TTPs, including IOC sweeps. |
-| **Total** | [`INDEX.md`](INDEX.md) | **466** | |
+| Category | Folder | What it covers |
+|---|---|---|
+| CVE exploitation | [`hunts/cve/`](hunts/cve/) | Hunts tied to a specific CVE or exploited product vulnerability. |
+| Windows | [`hunts/windows/`](hunts/windows/) | Windows endpoint hunts: LOLBins, PowerShell, persistence, credential access, ransomware and logon abuse. |
+| Linux & macOS | [`hunts/linux-macos/`](hunts/linux-macos/) | Hunts scoped to Linux and/or macOS: shells, cron, SSH, persistence and containers. |
+| Identity & cloud | [`hunts/identity-cloud/`](hunts/identity-cloud/) | Entra ID, OAuth apps, device-code phishing, sign-in and audit telemetry, and identity servers such as Apereo CAS. |
+| Network & edge | [`hunts/network-edge/`](hunts/network-edge/) | Firewalls, VPN gateways, remote-support and remote-access appliances, vCenter/ESXi, Exchange/OWA, ICS controllers, and WAF/proxy logs. |
+| Malware & TTPs | [`hunts/malware-ttps/`](hunts/malware-ttps/) | Cross-platform hunts for malware families, loaders, stealers, ransomware, phishing campaigns and actor TTPs, including IOC sweeps. |
 
-Each hunt sits in exactly one folder. Identity and edge hunts are filed by telemetry or target first, then CVE hunts, then the platform folders. CVEs and ATT&CK techniques are listed for every hunt, so you can find a hunt by CVE or technique in the index or search whichever folder it lives in.
+Each hunt sits in exactly one folder. Identity and edge hunts are filed by telemetry or target first, then CVE hunts, then the platform folders. CVEs and ATT&CK techniques are listed for every hunt, so you can find a hunt by CVE or technique in the [index](INDEX.md) or [hunt browser](https://krlplm.github.io/falcon-cql-hunts/) whichever folder it lives in.
 
 ## Featured hunts
 
@@ -70,7 +69,7 @@ Each hunt sits in exactly one folder. Identity and edge hunts are filed by telem
 
 ## Quick start
 
-1. Pick a hunt from the [index](INDEX.md), the hunt browser, or `scripts/search.py`.
+1. Pick a hunt from the [live hunt browser](https://krlplm.github.io/falcon-cql-hunts/), [`INDEX.md`](INDEX.md), or `scripts/search.py`.
 2. Copy the `cql` block from the hunt file. The header comments travel with it, so the hunt ID and source stay attached in Falcon.
 3. Paste it into **Advanced Event Search** in Falcon Insight or into **Next-Gen SIEM** search.
 4. Set the time range to the hunt's *Recommended window*, or use the range given in the query comments.
@@ -96,12 +95,12 @@ Markers inside queries: `// VERIFY FIELD:` means a field or event is not confirm
 ```text
 falcon-cql-hunts/
 ├── README.md
-├── INDEX.md                  # All 466 hunts, grouped by category
+├── INDEX.md                  # Full hunt catalog, grouped by category
 ├── LICENSE                   # MIT
 ├── CONTRIBUTING.md
 ├── docs/
 │   ├── CQL-REFERENCE.md      # CQL syntax, Falcon data model, review lessons
-│   ├── index.html            # Hunt browser (GitHub Pages)
+│   ├── index.html            # Interactive hunt browser (GitHub Pages)
 │   └── hunts.json            # Search index used by the browser and the CLI
 ├── scripts/
 │   └── search.py             # Command-line search
