@@ -1,0 +1,32 @@
+# falcon-cql-hunts
+
+> Copy-ready CrowdStrike Falcon hunting queries (CQL, the query language of Falcon LogScale) derived from public threat-intelligence reports: exploited CVEs, edge-appliance intrusions, identity abuse, and active malware TTPs. Each hunt is one hypothesis in one markdown file, with its source report, MITRE ATT&CK mapping, tuning and false-positive notes, validation steps, triage pivots and limitations. Hunts are leads, not tuned detections.
+
+The collection grows over time, so counts are not listed here. Use the index, the JSON index or the MCP server for the current set.
+
+Live hunt browser (GitHub Pages): https://krlplm.github.io/falcon-cql-hunts/
+
+## Core files
+
+- [README](https://github.com/krlplm/falcon-cql-hunts/blob/main/README.md): project overview, categories, quick start and MCP setup
+- [Hunt index](https://github.com/krlplm/falcon-cql-hunts/blob/main/INDEX.md): every hunt, grouped by category
+- [Hunt index JSON](https://krlplm.github.io/falcon-cql-hunts/hunts.json): machine-readable index of all hunts (id, title, category, date, ATT&CK, CVEs, platform, summary, file path, CQL query)
+- [CQL reference](https://github.com/krlplm/falcon-cql-hunts/blob/main/docs/CQL-REFERENCE.md): CQL syntax, Falcon data model, hunting patterns, pitfalls and validation checklist
+- [Agent skill](https://github.com/krlplm/falcon-cql-hunts/blob/main/SKILL.md): how an agent should search, adapt and validate hunts
+- [MCP server](https://github.com/krlplm/falcon-cql-hunts/blob/main/mcp/server.py): read-only stdio MCP server (Python standard library only) with search_hunts, get_hunt, list_categories and get_cql_reference
+- [CLI search](https://github.com/krlplm/falcon-cql-hunts/blob/main/scripts/search.py): command-line search over docs/hunts.json
+
+## Hunt categories
+
+- [CVE exploitation](https://github.com/krlplm/falcon-cql-hunts/tree/main/hunts/cve): hunts tied to a specific CVE or exploited product vulnerability
+- [Windows](https://github.com/krlplm/falcon-cql-hunts/tree/main/hunts/windows): Windows endpoint hunts
+- [Linux & macOS](https://github.com/krlplm/falcon-cql-hunts/tree/main/hunts/linux-macos): Linux and macOS hunts
+- [Identity & cloud](https://github.com/krlplm/falcon-cql-hunts/tree/main/hunts/identity-cloud): Entra ID, OAuth, device-code phishing and identity servers
+- [Network & edge](https://github.com/krlplm/falcon-cql-hunts/tree/main/hunts/network-edge): firewalls, VPN gateways, remote-access appliances, virtualization and mail gateways
+- [Malware & TTPs](https://github.com/krlplm/falcon-cql-hunts/tree/main/hunts/malware-ttps): malware families, loaders, stealers, ransomware and actor TTPs
+
+## Optional
+
+- [Contributing](https://github.com/krlplm/falcon-cql-hunts/blob/main/CONTRIBUTING.md): hunt format and style rules
+- [License](https://github.com/krlplm/falcon-cql-hunts/blob/main/LICENSE): MIT
+- [llms.txt on GitHub Pages](https://krlplm.github.io/falcon-cql-hunts/llms.txt): copy of this file served from /docs

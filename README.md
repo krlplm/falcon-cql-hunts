@@ -27,7 +27,9 @@ Every hunt is one hypothesis in one file, with its source report, MITRE ATT&CK m
 | Search by keyword, CVE, ATT&CK technique or text inside the CQL | [Live hunt browser](https://krlplm.github.io/falcon-cql-hunts/) (`docs/index.html`) |
 | Browse everything, grouped by category | [`INDEX.md`](INDEX.md) |
 | Search from the terminal | `python3 scripts/search.py <term>` |
+| Search from an AI agent | MCP server: `mcp/server.py` (see [Use with AI agents](#use-with-ai-agents-mcp)) |
 | Look in a folder | [`hunts/`](hunts/) |
+| Give an agent a map of the repo | [`llms.txt`](llms.txt) and [`SKILL.md`](SKILL.md) |
 
 **Hunt browser.** Open the [live hunt browser](https://krlplm.github.io/falcon-cql-hunts/) to search titles, CVEs, ATT&CK IDs, descriptions and the CQL itself, filter by category, and copy any query in one click. For offline use, run `python3 -m http.server` from the repo root and visit `/docs/`.
 
@@ -90,18 +92,49 @@ Markers inside queries: `// VERIFY FIELD:` means a field or event is not confirm
 - style conventions, performance notes and a validation checklist;
 - review lessons: real mistakes found while reviewing these hunts, and how to avoid them.
 
+## Use with AI agents (MCP)
+
+The repository ships a read-only [MCP](https://modelcontextprotocol.io) server, `mcp/server.py`. It uses only the Python standard library, talks JSON-RPC over stdio, and reads `docs/hunts.json`, the hunt files and `docs/CQL-REFERENCE.md` directly, so it always reflects the current hunts. It never writes files or opens network connections.
+
+Add it to your MCP client's configuration (Claude Code, Codex, Cursor, Freehand or any other stdio MCP client):
+
+```json
+{
+  "mcpServers": {
+    "falcon-cql-hunts": {
+      "command": "python3",
+      "args": ["/path/to/falcon-cql-hunts/mcp/server.py"]
+    }
+  }
+}
+```
+
+| Tool | What it does |
+|---|---|
+| `search_hunts` | Search by text, category, CVE, ATT&CK technique or platform; returns matching hunts with metadata and file path. |
+| `get_hunt` | Return a full hunt file by hunt ID or by path under `hunts/`. |
+| `list_categories` | List categories with their current hunt counts. |
+| `get_cql_reference` | Return the CQL reference table of contents, one section, or lines matching a keyword. |
+
+All four tools are annotated read-only. See [`SKILL.md`](SKILL.md) for how agents should search, adapt placeholders and validate CQL, and [`llms.txt`](llms.txt) for a map of the repository for web and coding agents.
+
 ## Repository layout
 
 ```text
 falcon-cql-hunts/
 ├── README.md
+├── SKILL.md                  # Agent skill: searching, adapting and validating hunts
+├── llms.txt                  # Repository map for web/coding agents
 ├── INDEX.md                  # Full hunt catalog, grouped by category
 ├── LICENSE                   # MIT
 ├── CONTRIBUTING.md
 ├── docs/
 │   ├── CQL-REFERENCE.md      # CQL syntax, Falcon data model, review lessons
 │   ├── index.html            # Interactive hunt browser (GitHub Pages)
-│   └── hunts.json            # Search index used by the browser and the CLI
+│   ├── hunts.json            # Search index used by the browser, CLI and MCP server
+│   └── llms.txt              # Copy of llms.txt served by GitHub Pages
+├── mcp/
+│   └── server.py             # Read-only stdio MCP server
 ├── scripts/
 │   └── search.py             # Command-line search
 └── hunts/
