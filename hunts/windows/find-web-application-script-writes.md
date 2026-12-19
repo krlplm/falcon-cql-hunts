@@ -29,12 +29,12 @@ If the reported ArcGIS upload or traversal succeeds, a server process may write 
 // SOURCE: https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/
 // AUTHOR    : krlplm
 // VERIFY FIELD: NewScriptWritten† coverage, TargetFileName and ContextProcessId on this sensor.
-// Review fix: also WebScriptFileWritten† (web-script writes) where available.
+// Note: also WebScriptFileWritten† (web-script writes) where available.
 in(field=#event_simpleName, values=["NewScriptWritten","WebScriptFileWritten"])
 // Candidate destinations are behavioral paths from the report, not indicators of compromise.
 | TargetFileName=/[\\\/](wwwroot|webapps|arcgisoutput|arcgisjobs|arcgiscache|arcgissystem|arcgisuploads)[\\\/].{0,500}\.(aspx|jsp|jspx)$/i
 // Attribute the write to a web application process; join is capped and may omit results.
-// Review fix: join(include=[FileName]) overwrites the written file's FileName, so copy it first.
+// Note: join(include=[FileName]) overwrites the written file's FileName, so copy it first.
 | writtenFileName := FileName
 | join(query={#event_simpleName=ProcessRollup2 | FileName=/^(w3wp|ArcSOC|javaw?|tomcat[0-9]{0,4})(\.exe)?$/i}, start=7d, field=[aid, ContextProcessId], key=[aid, TargetProcessId], include=[FileName, CommandLine], mode=inner)
 | writerProcess := FileName

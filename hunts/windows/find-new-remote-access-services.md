@@ -30,7 +30,7 @@ A fake update can install a legitimate RMM tool as a new service, leaving a serv
 // AUTHOR    : krlplm
 // Scope service-management tools.
 #event_simpleName=ProcessRollup2 event_platform=Win
-// Review fix: MSI/EXE RMM installers register services through Windows Installer, not only sc.exe,
+// Note: MSI/EXE RMM installers register services through Windows Installer, not only sc.exe,
 // so also catch RMM agents started by services.exe (the new service running) and report first-seen per host.
 // VERIFY FIELD: vendor agent basenames vary by product/version; product-name patterns are behavioral, not IOCs.
 | case {

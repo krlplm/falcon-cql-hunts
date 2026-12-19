@@ -34,7 +34,7 @@ in(field=#event_simpleName, values=["ProcessRollup2","AsepValueUpdate","RegGener
 | case {
     #event_simpleName=ProcessRollup2 FileName=/^pythonw?\.exe$/i ImageFileName=/\\ProgramData\\Microsoft\\DeviceSync\\/i | hit := "python-path";
     #event_simpleName=ProcessRollup2 CommandLine=/(py_client_b2_dll\.py|py_client_dsv2\.py)/i | hit := "script";
-    // Review fix: Run values can also arrive as RegGenericValueUpdate; schtasks/reg command lines catch creation when task/registry events are absent.
+    // Note: Run values can also arrive as RegGenericValueUpdate; schtasks/reg command lines catch creation when task/registry events are absent.
     #event_simpleName=/^(AsepValueUpdate|RegGenericValueUpdate)$/ RegValueName=/^DeviceSyncUpdate_b2$/i | hit := "run-value";
     #event_simpleName=ProcessRollup2 CommandLine=/(MicrosoftEdge_dcntel|DeviceSyncUpdate_b2)/i | hit := "persistence-command";
     #event_simpleName=ScheduledTaskRegistered TaskName=/\\UPnp\\MicrosoftEdge_dcntel$/i | hit := "task";

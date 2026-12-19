@@ -33,7 +33,7 @@ defineTable(name="root_python", start=7d, query={#event_simpleName=ProcessRollup
 | #event_simpleName=/^(ProcessRollup2|NetworkConnectIP4)$/ event_platform=Lin
 | case {
     #event_simpleName=ProcessRollup2 FileName=/^(sh|bash|dash|zsh|ksh)$/i | pythonPID := ParentProcessId | kind := "shell child";
-    // Review fix: actually exclude private/special ranges on network rows (title says public).
+    // Note: actually exclude private/special ranges on network rows (title says public).
     #event_simpleName=NetworkConnectIP4 RemoteAddressIP4=* | !cidr(RemoteAddressIP4, subnet=["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16", "100.64.0.0/10", "0.0.0.0/8"]) | pythonPID := ContextProcessId | kind := "network";
     *;
   }

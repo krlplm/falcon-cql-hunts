@@ -32,7 +32,7 @@ If the reported SmartConsole bypass was used against a management server, audit 
 #repo=<checkpoint_repo> #Vendor=<checkpoint_vendor> event.dataset=<checkpoint_management_dataset>
 // Generic operation keywords require local mapping and allowlisting of approved sources.
 | event.action=/(login|logon|database.{0,30}cop|certificate.{0,30}creat|polic.{0,30}(remov|delet))/i
-// Review fix: drop known admin workstations/jump hosts so logins from unexpected sources stand out (placeholder CIDRs).
+// Note: drop known admin workstations/jump hosts so logins from unexpected sources stand out (placeholder CIDRs).
 | !cidr(source.ip, subnet=["<admin_cidr_1>", "<admin_cidr_2>"])
 | table([@timestamp, user.name, source.ip, event.action, event.outcome, message], limit=1000)
 ```

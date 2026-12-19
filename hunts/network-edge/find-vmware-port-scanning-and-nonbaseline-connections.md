@@ -31,7 +31,7 @@ If an internal host was used to reach vCenter, it will run nmap against VMware p
 // Scope and filter relevant telemetry, then present investigation pivots.
 #event_simpleName=/^(ProcessRollup2|NetworkConnectIP4)$/ event_platform=Lin
 // Replace aid allowlist after baselining; do not filter network events by ComputerName.
-// Review fix: replace the placeholder with baselined management-host aids (aid, not ComputerName, on network events).
+// Note: replace the placeholder with baselined management-host aids (aid, not ComputerName, on network events).
 | !in(field=aid, values=["<BASELINED_AID_1>", "<BASELINED_AID_2>"])
 | case {
     #event_simpleName=ProcessRollup2 FileName=/^nmap$/i CommandLine=/(^|[^0-9])(2012|5480|9080)([^0-9]|$)/ | signal := "VMware port scan command";

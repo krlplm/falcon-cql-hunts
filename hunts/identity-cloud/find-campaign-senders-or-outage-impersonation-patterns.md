@@ -35,7 +35,7 @@ If campaign messages reached the tenant, mail telemetry should contain a sender 
 // VERIFY FIELD: email.from.address†, email.subject†, email.from.name† in parser schema / Event Data Dictionary; run a second pass on envelope sender if stored separately.
 | case { // Tag independent OR alternatives, rather than requiring sender AND content.
     email.from.address=/@([a-z0-9-]+\.)*(moments-notice\.com|planetmaison\.com|newbooker\.com)$/i | evidence := "sender IOC";
-    email.subject=/(^|[\]\*:]\s*)(Outage\s*[—–-]\s*\S|Strengthen\s*[—–-]\s*Security\s+\S|Restore\s*[—–-]\s*4\s+messages\s+\S)/i | evidence := "subject pattern"; // Review fix: random suffix may be several tokens; external-mail tags may precede it.
+    email.subject=/(^|[\]\*:]\s*)(Outage\s*[—–-]\s*\S|Strengthen\s*[—–-]\s*Security\s+\S|Restore\s*[—–-]\s*4\s+messages\s+\S)/i | evidence := "subject pattern"; // Note: random suffix may be several tokens; external-mail tags may precede it.
     email.from.name=/^[a-z0-9]{3}\s+(Outage Notification|Service Health)$/i | evidence := "display-name pattern";
     *;
   }

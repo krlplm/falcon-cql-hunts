@@ -36,7 +36,7 @@ A Blueprint owner, credential or inheritable-permission change followed by a chi
 | case {
     target.type=/^agentIdentityBlueprint(Principal)?$/i event.action=/^(Add owner to application|Add owner to service principal|Update application [–-] Certificates and secrets management|Add service principal credentials)\s*$/i | kind := "change" | blueprint := target.id | changeTime := @timestamp;
     target.type=/agentIdentityBlueprint/i modified_properties=/inheritablePermissions/i | kind := "change" | blueprint := target.id | changeTime := @timestamp;
-    // Review fix: for Graph writes the Blueprint id is the {id} in /applications/{id}/..., not a parent field.
+    // Note: for Graph writes the Blueprint id is the {id} in /applications/{id}/..., not a parent field.
     http.request.method=/^(POST|PATCH|PUT)$/i url.path=/\/applications\/(?<bpid>[^\/]{1,64})\/microsoft\.graph\.agentIdentityBlueprint\/inheritablePermissions(\/|$)/i | kind := "change" | blueprint := bpid | changeTime := @timestamp;
     target.type=/^agentIdentity$/i event.action=/^(Add|Create) /i | kind := "child" | blueprint := parent_blueprint_id | childTime := @timestamp;
     *;

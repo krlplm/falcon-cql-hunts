@@ -20,7 +20,7 @@ Thanks for helping improve this collection of CrowdStrike Falcon CQL hunts.
    // =====================================================================
    ```
 
-5. Add the hunt to the index table in `README.md`.
+5. Add the hunt to [`INDEX.md`](INDEX.md) (grouped by category) and regenerate `docs/hunts.json`, which powers the hunt browser and `scripts/search.py`.
 
 ## CQL style
 

@@ -36,7 +36,7 @@ in(field=#event_simpleName, values=["AsepValueUpdate","RegGenericValueUpdate","S
     #event_simpleName=/^(AsepValueUpdate|RegGenericValueUpdate)$/ RegObjectName=/\\Run$/i RegValueName=/^WmiApSrv$/i | hit := "Run value";
     #event_simpleName=ScheduledTaskRegistered TaskName=/(^|\\)FailureDetector$/i | hit := "task";
     #event_simpleName=ProcessRollup2 FileName=/^schtasks\.exe$/i CommandLine=/\/create/i CommandLine=/\bFailureDetector\b/i | hit := "task command";
-    // Review fix: Ratrsdoor falls back to a different task name, so also match any task or Run value pointing at the reported copy paths.
+    // Note: Ratrsdoor falls back to a different task name, so also match any task or Run value pointing at the reported copy paths.
     #event_simpleName=ScheduledTaskRegistered TaskExecCommand=/\\Microsoft\\WMI\\(WmiApSrv|FailureDetector)\.exe/i | hit := "task target path";
     #event_simpleName=/^(AsepValueUpdate|RegGenericValueUpdate)$/ RegStringValue=/\\Microsoft\\WMI\\(WmiApSrv|FailureDetector)\.exe/i | hit := "Run target path";
     #event_simpleName=ProcessRollup2 FileName=/^schtasks\.exe$/i CommandLine=/\/create/i CommandLine=/\\Microsoft\\WMI\\(WmiApSrv|FailureDetector)\.exe/i | hit := "task command path";

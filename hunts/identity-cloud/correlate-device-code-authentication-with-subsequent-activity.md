@@ -44,7 +44,7 @@ If a stolen device-code session is redeemed or used to register a device, the sa
 | window := @timestamp - (@timestamp % 14400000)
 | groupBy([user.name, window], function=[count(phase, distinct=true, as=phases), count(source.ip, distinct=true, as=ips), min(initialTime, as=initialTime), max(followTime, as=followTime), collect([initialIP, followIP, event.action, error.code], limit=20, separator=" | ")], limit=max)
 | test(phases >= 2)
-// Review fix: the source says tokens were redeemed from a different IP/location, so require 2+ source IPs in the window.
+// Note: the source says tokens were redeemed from a different IP/location, so require 2+ source IPs in the window.
 | test(ips >= 2)
 | test(followTime >= initialTime)
 | table([user.name, window, phases, ips, initialTime, followTime, initialIP, followIP, event.action, error.code], limit=1000)

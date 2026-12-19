@@ -34,7 +34,7 @@ If a Retadup-style shortcut launches removable-media code, Falcon may show AutoI
 // VERIFY FIELD: ImageFileName/CommandLine drive-letter representation and removable-drive classification† in Event Data Dictionary and drive inventory; D-Z is a heuristic assuming system drive C.
 | case { // Generic interpreter and Explorer patterns are behavioral, not report filenames.
     FileName=/^AutoIt3(_x64)?\.exe$/i CommandLine=/(^|["\s])[d-z]:\\/i | execution := "AutoIt candidate-drive argument";
-    // Review fix: ImageFileName is a \Device\HarddiskVolumeN path, so drive letters are matched on CommandLine only (guide: never anchor on drive letters).
+    // Note: ImageFileName is a \Device\HarddiskVolumeN path, so drive letters are matched on CommandLine only (guide: never anchor on drive letters).
     ParentBaseFileName=/^explorer\.exe$/i CommandLine=/(^|["\s])[d-z]:\\/i | execution := "Explorer candidate-drive argument";
     *;
   }

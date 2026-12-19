@@ -32,7 +32,7 @@ An owner or credential added to an agentIdentityBlueprint or its principal can g
 // VERIFY FIELD: event.action, target.type, target.id, modified_properties, user.name and source.ip† depend on the parser.
 #repo=REPLACE_REPO #Vendor=REPLACE_VENDOR event.dataset=REPLACE_ENTRA_AUDIT_DATASET
 // These Entra operation names are candidates; verify exact spelling and subtype representation in the tenant.
-// Review fix: Entra logs "Update application – Certificates and secrets management " with a trailing space; allow \s* and add SP credentials.
+// Note: Entra logs "Update application – Certificates and secrets management " with a trailing space; allow \s* and add SP credentials.
 | event.action=/^(Add owner to application|Add owner to service principal|Update application [–-] Certificates and secrets management|Add service principal credentials)\s*$/i
 | target.type=/^agentIdentityBlueprint(Principal)?$/i
 // Keep changes with enough context to investigate the actor and object.

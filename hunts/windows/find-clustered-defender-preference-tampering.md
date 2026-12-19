@@ -33,10 +33,10 @@ Neural Override’s bypass_av routine may spawn PowerShell commands that disable
 | FileName=/^(powershell|pwsh)\.exe$/i
 // Identify one reported Defender preference per event; commands carrying several count once.
 | CommandLine=/Set-MpPreference/i
-// Accept both "-Flag $true" and "-Flag:$true" forms (review fix).
+// Accept both "-Flag $true" and "-Flag:$true" forms.
 | CommandLine=/-Disable(RealtimeMonitoring|BehaviorMonitoring|ScriptScanning|IOAVProtection)[\s:]{1,5}(\$true|1|true)\b/i
 | CommandLine=/-Disable(?<flag>RealtimeMonitoring|BehaviorMonitoring|ScriptScanning|IOAVProtection)/i
-// Mark single commands that already disable two or more protections (review fix: these were dropped before).
+// Mark single commands that already disable two or more protections (these were dropped before).
 | case {
     CommandLine=/-Disable(RealtimeMonitoring|BehaviorMonitoring|ScriptScanning|IOAVProtection)[^\r\n]{1,400}-Disable(RealtimeMonitoring|BehaviorMonitoring|ScriptScanning|IOAVProtection)/i | multi := 1;
     * | multi := 0;

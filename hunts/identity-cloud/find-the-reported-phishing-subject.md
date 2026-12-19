@@ -34,7 +34,7 @@ If the reported lure reached a monitored mailbox, message trace may contain its 
 // VERIFY FIELD: #repo, #Vendor and email.subject† are parser/tenant dependent; replace tag values with actual email source.
 #repo="<email_repo>" #Vendor="<email_vendor>"
 // Exact report subject, case-insensitive.
-| email.subject=/Outlook is disconnected after the Microsoft 365 outage/i  // unanchored (review fix): gateways often prefix tags such as [External] or RE:
+| email.subject=/Outlook is disconnected after the Microsoft 365 outage/i  // unanchored: gateways often prefix tags such as [External] or RE:
 // VERIFY FIELD: email.from.address†, email.to.address†, email.message_id†.
 | table([@timestamp, email.subject, email.from.address, email.to.address, email.message_id], limit=1000)
 ```

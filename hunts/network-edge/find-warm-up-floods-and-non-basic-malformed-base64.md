@@ -34,7 +34,7 @@ If Java4Shell JIT warm-up, malformed Base64 tails or JavaBleed leaks hit a Java 
 #repo="WAF_REPO" #Vendor="WAF_VENDOR"
 | source.ip=* url.path=*
 | window := @timestamp - (@timestamp % 60000)
-// Review fix: Zscaler's X=/X==/XY= tails use X/Y as placeholders for any Base64 character, not literal letters.
+// Note: Zscaler's X=/X==/XY= tails use X/Y as placeholders for any Base64 character, not literal letters.
 | case {
     http.request.headers.cookie=/(^|[^A-Za-z0-9+\/])([A-Za-z0-9+\/]{64}|[A-Za-z0-9+\/]{128})(=|==|===|[A-Za-z0-9+\/]={1,2}|[A-Za-z0-9+\/]{2}=)([^A-Za-z0-9+\/=]|$)/ | malformed := "cookie";
     http.request.headers.authorization=/^Bearer\s+([A-Za-z0-9+\/]{64}|[A-Za-z0-9+\/]{128})(=|==|===|[A-Za-z0-9+\/]={1,2}|[A-Za-z0-9+\/]{2}=)([^A-Za-z0-9+\/=]|$)/i | malformed := "bearer";
@@ -43,7 +43,7 @@ If Java4Shell JIT warm-up, malformed Base64 tails or JavaBleed leaks hit a Java 
   }
 | groupBy([source.ip, url.path, window], function=[count(as=requests), count(malformed, as=malformedCount), max(http.response.body.bytes, as=maxBytes), collect([malformed], limit=20, separator=" | ")], limit=max)
 // Candidate requests and response sizes; review baselines and individual event order.
-// Review fix: numeric comparisons inside case{} must use test().
+// Note: numeric comparisons inside case{} must use test().
 | case { test(requests >= 100) | test(maxBytes >= 1000000) | signal := "flood and large response"; test(malformedCount >= 1) | signal := "malformed token"; *; }
 | signal=*
 | table([source.ip, url.path, window, requests, maxBytes, malformedCount, signal, malformed], limit=1000)

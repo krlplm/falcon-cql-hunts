@@ -31,7 +31,7 @@ A fake update may cause a user to launch a remote-access tool installer from Dow
 // Scope Windows process execution.
 #event_simpleName=ProcessRollup2 event_platform=Win
 // Generic product-name patterns are behavioral indicators, not report IOCs.
-// Review fix: allow up to two subfolders (INetCache/Temp use them), add the source's fake-update lure names
+// Note: allow up to two subfolders (INetCache/Temp use them), add the source's fake-update lure names
 // (Adobe/Zoom/Docusign "update" installers that are really RMM tools) and MSI launches via msiexec.
 | case {
     ImageFileName=/\\(Downloads|Temp|INetCache)\\([^\\]{1,60}\\){0,2}[^\\]{0,120}(screenconnect|connectwise|goto|datto|fleetdeck|splashtop|itarian)[^\\]{0,120}\.exe$/i | hit := "RMM name in staging path";
