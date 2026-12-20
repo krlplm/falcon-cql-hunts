@@ -1,14 +1,14 @@
 # Hunt index
 
-All **466** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
+All **474** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
 
 Prefer interactive search? Use the [hunt browser](docs/index.html) (live once GitHub Pages is enabled from `/docs`), or search from the command line with `python3 scripts/search.py <term>`.
 
-**Jump to:** [CVE exploitation (109)](#cve) · [Windows (166)](#windows) · [Linux & macOS (19)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (62)](#network-edge) · [Malware & TTPs (84)](#malware-ttps) · [Back to README](README.md)
+**Jump to:** [CVE exploitation (115)](#cve) · [Windows (166)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (62)](#network-edge) · [Malware & TTPs (84)](#malware-ttps) · [Back to README](README.md)
 
 <a id="cve"></a>
 
-## CVE exploitation (109)
+## CVE exploitation (115)
 
 Folder: [`hunts/cve/`](hunts/cve/)
 
@@ -83,6 +83,7 @@ Folder: [`hunts/cve/`](hunts/cve/)
 | [Find connections involving reported source IPs](hunts/cve/cve-2026-125812-find-connections-involving-reported-source-ips.md) | T1190 | CVE-2026-125812 | Lin, Win | `CTI-20261202-wp-rocket-01` |
 | [Find suspicious PHP writes in WordPress content](hunts/cve/cve-2026-125812-find-suspicious-php-writes-in-wordpress-content.md) | T1190, T1505.003 | CVE-2026-125812 | Lin, Win | `CTI-20261202-wp-rocket-02` |
 | [Find web workers spawning shells and utilities](hunts/cve/cve-2026-125812-find-web-workers-spawning-shells-and-utilities.md) | T1190, T1059.004, T1059.003 | CVE-2026-125812 | Lin, Win | `CTI-20261202-wp-rocket-03` |
+| [Trace shells and discovery tools launched by Oracle Database](hunts/cve/cve-2026-127507-trace-shells-and-discovery-tools-launched-by-oracle-database.md) | T1190, T1059.004, T1059.003, T1059.001, T1033, T1105 | CVE-2026-127507 | Lin \| Win | `CTI-20261220-oracle24-01` |
 | [Find PHP files written by web processes](hunts/cve/cve-2026-132165-find-php-files-written-by-web-processes.md) | T1505.003 | CVE-2026-132165 | Win, Lin | `CTI-20261126-drupal-02` |
 | [Find web process writes to settings.php](hunts/cve/cve-2026-132165-find-web-process-writes-to-settings-php.md) | T1190 | CVE-2026-132165 | Win, Lin | `CTI-20261126-drupal-01` |
 | [Find web processes spawning shells](hunts/cve/cve-2026-132165-find-web-processes-spawning-shells.md) | T1190, T1059 | CVE-2026-132165 | Win, Lin | `CTI-20261126-drupal-03` |
@@ -91,6 +92,7 @@ Folder: [`hunts/cve/`](hunts/cve/)
 | [Find web process writes to installer configuration](hunts/cve/cve-2026-136716-find-web-process-writes-to-installer-configuration.md) | T1190 | CVE-2026-136716 | Win, Lin | `CTI-20261128-drupal-01` |
 | [Find web workers launching download or discovery utilities](hunts/cve/cve-2026-136716-find-web-workers-launching-download-or-discovery-utilities.md) | T1190, T1105, T1033, T1082 | CVE-2026-136716 | Win, Lin | `CTI-20261128-drupal-02` |
 | [Inventory possible Drupal installations](hunts/cve/cve-2026-136716-inventory-possible-drupal-installations.md) | T1190 | CVE-2026-136716 | Win, Lin | `CTI-20261128-drupal-03` |
+| [Trace shell execution from self-hosted ServiceNow Java workers](hunts/cve/cve-2026-138442-trace-shell-execution-from-self-hosted-servicenow-java-workers.md) | T1190, T1059.004, T1059.003, T1059.001 | CVE-2026-138442 | Lin \| Win | `CTI-20261220-servicenow-01` |
 | [Find ARTEX command markers](hunts/cve/cve-2026-142748-find-artex-command-markers.md) | T1190, T1059.003 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-01` |
 | [Find ASP.NET compilation artifacts](hunts/cve/cve-2026-142748-find-asp-net-compilation-artifacts.md) | T1190, T1059.005 | CVE-2026-142748 | Win | `CTI-20261211-nemesiis-03` |
 | [Find certutil download or decode from IIS lineage](hunts/cve/cve-2026-142748-find-certutil-download-or-decode-from-iis-lineage.md) | T1105, T1140 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-10` |
@@ -109,8 +111,12 @@ Folder: [`hunts/cve/`](hunts/cve/)
 | [Find Server C web shell and tool file names](hunts/cve/cve-2026-142748-find-server-c-web-shell-and-tool-file-names.md) | T1505.003, T1190 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-06` |
 | [Find srv.exe execution from IIS lineage](hunts/cve/cve-2026-142748-find-srv-exe-execution-from-iis-lineage.md) | T1505.003, T1190 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-07` |
 | [Find unusual IIS worker descendants](hunts/cve/cve-2026-142748-find-unusual-iis-worker-descendants.md) | T1190, T1059.001, T1059.003 | CVE-2026-142748 | Win | `CTI-20261210-nemesiis-02` |
+| [Identify IIS connections from NemesIIS honeypot sources](hunts/cve/cve-2026-142748-identify-iis-connections-from-nemesiis-honeypot-sources.md) | T1595.002, T1190 | CVE-2026-142748 | Win | `CTI-20261220-nemesiis-01` |
 | [Server-side script written by an IIS worker](hunts/cve/cve-2026-142748-server-side-script-written-by-an-iis-worker.md) | T1190, T1505.003 | CVE-2026-142748 | Win | `CTI-20261214-iis-02` |
+| [Spot unexpected VB compilation and command execution under IIS](hunts/cve/cve-2026-142748-spot-unexpected-vb-compilation-and-command-execution-under-iis.md) | T1190, T1027.004, T1059.003, T1059.001, T1033 | CVE-2026-142748 | Win | `CTI-20261220-nemesiis-02` |
+| [Find shells and utilities beneath MiCollab conferencing services](hunts/cve/cve-2026-146868-find-shells-and-utilities-beneath-micollab-conferencing-services.md) | T1190, T1059.004, T1033, T1105 | CVE-2026-146868, CVE-2026-146888 | Lin | `CTI-20261220-micollab-01` |
 | [Find web or PHP workers spawning shells and utilities](hunts/cve/cve-2026-150630-find-web-or-php-workers-spawning-shells-and-utilities.md) | T1190, T1059.004, T1105, T1082 | CVE-2026-150630 | Lin | `CTI-20261219-qualys-php-01` |
+| [Find managed hosts communicating with Barracuda ESG campaign IPs](hunts/cve/cve-2026-151754-find-managed-hosts-communicating-with-barracuda-esg-campaign-ips.md) | T1595, T1190 | CVE-2026-151754 | Win \| Lin \| Mac | `CTI-20261220-barracuda-01` |
 | [Find HFS service spawning command tools](hunts/cve/cve-2026-16232-find-hfs-service-spawning-command-tools.md) | T1190, T1059 | CVE-2026-16232, CVE-2026-61500 | Win/Lin | `CTI-20261204-rejetto-hfs-01` |
 | [Find relay tooling on HFS hosts](hunts/cve/cve-2026-16232-find-relay-tooling-on-hfs-hosts.md) | T1090, T1572 | CVE-2026-16232, CVE-2026-61500 | Win | `CTI-20261204-rejetto-hfs-02` |
 | [Find PHP writes under Magento media](hunts/cve/cve-2026-75650-find-php-writes-under-magento-media.md) | T1505.003 | CVE-2026-75650 | Lin | `CTI-20261103-stylesmuggler-04` |
@@ -305,7 +311,7 @@ Folder: [`hunts/windows/`](hunts/windows/)
 
 <a id="linux-macos"></a>
 
-## Linux & macOS (19)
+## Linux & macOS (21)
 
 Folder: [`hunts/linux-macos/`](hunts/linux-macos/)
 
@@ -316,6 +322,8 @@ Folder: [`hunts/linux-macos/`](hunts/linux-macos/)
 | [Behavioral: Find netcat shell channels](hunts/linux-macos/behavioral-find-netcat-shell-channels.md) | T1059.004, T1095 | [ARTEX abuse expands as cybercriminals target financial sector](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) | Lin | `CTI-20261108-artex-06` |
 | [Behavioral: Find payload execution from staging directories](hunts/linux-macos/behavioral-find-payload-execution-from-staging-directories.md) | T1105 | [ARTEX abuse expands as cybercriminals target financial sector](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) | Lin | `CTI-20261108-artex-04` |
 | [Behavioral: Find web workers spawning Unix shells](hunts/linux-macos/behavioral-find-web-workers-spawning-unix-shells.md) | T1505.003, T1059.004 | [ARTEX abuse expands as cybercriminals target financial sector](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) | Lin | `CTI-20261108-artex-02` |
+| [Detect EC2 shell pipelines that execute downloaded scripts](hunts/linux-macos/detect-ec2-shell-pipelines-that-execute-downloaded-scripts.md) | T1105, T1059.004, T1059.006 | [How to detect and defend against ARTEX AI agent activity in your AWS environment](https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/) | Lin | `CTI-20261220-artex-02` |
+| [Find ARTEX names in Linux process launches](hunts/linux-macos/find-artex-names-in-linux-process-launches.md) | T1059.009, T1078.004 | [How to detect and defend against ARTEX AI agent activity in your AWS environment](https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/) | Lin | `CTI-20261220-artex-01` |
 | [Find browser launches with debugging and profile options](hunts/linux-macos/find-browser-launches-with-debugging-and-profile-options.md) | T1185, T1059 | [Malwarebytes LawfulRAT](https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it) | Mac | `CTI-20261211-mac-browser-02` |
 | [Find LawfulRAT core execution](hunts/linux-macos/find-lawfulrat-core-execution.md) | T1036.005, T1543.001 | [Malwarebytes LawfulRAT](https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it) | Mac | `CTI-20261211-mac-browser-01` |
 | [Find Linux downloads piped to a shell](hunts/linux-macos/find-linux-downloads-piped-to-a-shell.md) | T1059.004, T1105 | [Zscaler — Cairn](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | Lin | `CTI-20261210-cairn-04` |
