@@ -1,14 +1,14 @@
 # Hunt index
 
-All **474** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
+All **475** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
 
 Prefer interactive search? Use the [hunt browser](docs/index.html) (live once GitHub Pages is enabled from `/docs`), or search from the command line with `python3 scripts/search.py <term>`.
 
-**Jump to:** [CVE exploitation (115)](#cve) · [Windows (166)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (62)](#network-edge) · [Malware & TTPs (84)](#malware-ttps) · [Back to README](README.md)
+**Jump to:** [CVE exploitation (116)](#cve) · [Windows (166)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (62)](#network-edge) · [Malware & TTPs (84)](#malware-ttps) · [Back to README](README.md)
 
 <a id="cve"></a>
 
-## CVE exploitation (115)
+## CVE exploitation (116)
 
 Folder: [`hunts/cve/`](hunts/cve/)
 
@@ -114,6 +114,7 @@ Folder: [`hunts/cve/`](hunts/cve/)
 | [Identify IIS connections from NemesIIS honeypot sources](hunts/cve/cve-2026-142748-identify-iis-connections-from-nemesiis-honeypot-sources.md) | T1595.002, T1190 | CVE-2026-142748 | Win | `CTI-20261220-nemesiis-01` |
 | [Server-side script written by an IIS worker](hunts/cve/cve-2026-142748-server-side-script-written-by-an-iis-worker.md) | T1190, T1505.003 | CVE-2026-142748 | Win | `CTI-20261214-iis-02` |
 | [Spot unexpected VB compilation and command execution under IIS](hunts/cve/cve-2026-142748-spot-unexpected-vb-compilation-and-command-execution-under-iis.md) | T1190, T1027.004, T1059.003, T1059.001, T1033 | CVE-2026-142748 | Win | `CTI-20261220-nemesiis-02` |
+| [Find new scripts and executables on MiCollab servers](hunts/cve/cve-2026-146868-find-new-scripts-and-executables-on-micollab-servers.md) | T1105, T1190 | CVE-2026-146868, CVE-2026-155111 | Lin | `CTI-20261221-micollab-02` |
 | [Find shells and utilities beneath MiCollab conferencing services](hunts/cve/cve-2026-146868-find-shells-and-utilities-beneath-micollab-conferencing-services.md) | T1190, T1059.004, T1033, T1105 | CVE-2026-146868, CVE-2026-146888 | Lin | `CTI-20261220-micollab-01` |
 | [Find web or PHP workers spawning shells and utilities](hunts/cve/cve-2026-150630-find-web-or-php-workers-spawning-shells-and-utilities.md) | T1190, T1059.004, T1105, T1082 | CVE-2026-150630 | Lin | `CTI-20261219-qualys-php-01` |
 | [Find managed hosts communicating with Barracuda ESG campaign IPs](hunts/cve/cve-2026-151754-find-managed-hosts-communicating-with-barracuda-esg-campaign-ips.md) | T1595, T1190 | CVE-2026-151754 | Win \| Lin \| Mac | `CTI-20261220-barracuda-01` |
