@@ -1,10 +1,10 @@
 # Hunt index
 
-All **489** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
+All **495** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
 
 Prefer interactive search? Use the [hunt browser](docs/index.html) (live once GitHub Pages is enabled from `/docs`), or search from the command line with `python3 scripts/search.py <term>`.
 
-**Jump to:** [CVE exploitation (118)](#cve) · [Windows (171)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (62)](#network-edge) · [Malware & TTPs (91)](#malware-ttps) · [Back to README](README.md)
+**Jump to:** [CVE exploitation (118)](#cve) · [Windows (171)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (62)](#network-edge) · [Malware & TTPs (97)](#malware-ttps) · [Back to README](README.md)
 
 <a id="cve"></a>
 
@@ -461,7 +461,7 @@ Folder: [`hunts/network-edge/`](hunts/network-edge/)
 
 <a id="malware-ttps"></a>
 
-## Malware & TTPs (91)
+## Malware & TTPs (97)
 
 Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 
@@ -502,6 +502,9 @@ Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 | [Find DNS requests for The Com's extension C2](hunts/malware-ttps/find-dns-requests-for-the-com-s-extension-c2.md) | T1071.001, T1176.001 | [The Com's Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement](https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/) | Win, Mac, Lin | `CTI-20261219-unit42-com-01` |
 | [Find endpoint connections to reported campaign IPs](hunts/malware-ttps/find-endpoint-connections-to-reported-campaign-ips.md) | T1071.001, T1090 | [Threat actors use agentic AI tooling to find and abuse exposed secrets](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) | Win / Mac / Lin | `CTI-20261107-artex-01` |
 | [Find endpoint DNS requests to reported sender domains](hunts/malware-ttps/find-endpoint-dns-requests-to-reported-sender-domains.md) | T1566.002 | [Microsoft 365 Outage Phishing: EX1550543 Lures and KQL Hunts](https://medium.com/@letvoip_13679/microsoft-365-outage-phishing-ex1550543-lures-and-kql-hunts-f4cca082cc14) | Win / Mac / Lin | `CTI-20261116-m365-outage-01` |
+| [Find execution of the Go browser stealer](hunts/malware-ttps/find-execution-of-the-go-browser-stealer.md) | T1555.003 | [An Analysis of Recent ValleyRAT Campaigns](https://www.levelblue.com/blogs/spiderlabs-blog/an-analysis-of-recent-valleyrat-campaigns) | Win | `CTI-20261223-valleyrat-01` |
+| [Find FAC-FATURA download and relay lookups](hunts/malware-ttps/find-fac-fatura-download-and-relay-lookups.md) | T1219.002 | [FAC-FATURA: a signed ScreenConnect installer turned into a backdoor](https://medium.com/@sustained_eyes_jellyfish_600/fac-fatura-a-signed-screenconnect-installer-turned-into-a-backdoor-8dcd2257a9c6) | Win | `CTI-20261223-fac-fatura-01` |
+| [Find FAC-FATURA instance registration](hunts/malware-ttps/find-fac-fatura-instance-registration.md) | T1112, T1543.003 | [FAC-FATURA: a signed ScreenConnect installer turned into a backdoor](https://medium.com/@sustained_eyes_jellyfish_600/fac-fatura-a-signed-screenconnect-installer-turned-into-a-backdoor-8dcd2257a9c6) | Win | `CTI-20261223-fac-fatura-03` |
 | [Find Falcon infrastructure DNS requests](hunts/malware-ttps/find-falcon-infrastructure-dns-requests.md) | T1071.001, T1105 | [The XG Files: Falcon C2 Flying Under The (Browser) Radar](https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/) | Win / Mac / Lin | `CTI-20261112-falcon-01` |
 | [Find GhostBat C2 and staging connections](hunts/malware-ttps/find-ghostbat-c2-and-staging-connections.md) | T1071.001, T1437 | [Medium — Inside GhostBat: Reversing an Evasive Android MaaS Trojan Dropped via e-Challan Phishing](https://medium.com/@anandgilly1995/inside-ghostbat-reversing-an-evasive-android-maas-trojan-dropped-via-e-challan-phishing-4d5df05e0bd2) | Any sensor with applicable telemetry; desktop scope for files | `CTI-20261104-ghostbat-02` |
 | [Find GhostBat infrastructure DNS requests](hunts/malware-ttps/find-ghostbat-infrastructure-dns-requests.md) | T1071.001, T1437 | [Medium — Inside GhostBat: Reversing an Evasive Android MaaS Trojan Dropped via e-Challan Phishing](https://medium.com/@anandgilly1995/inside-ghostbat-reversing-an-evasive-android-maas-trojan-dropped-via-e-challan-phishing-4d5df05e0bd2) | Any sensor with applicable telemetry; desktop scope for files | `CTI-20261104-ghostbat-01` |
@@ -541,8 +544,10 @@ Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 | [Hidden PowerShell with policy bypass and download execution](hunts/malware-ttps/hidden-powershell-with-policy-bypass-and-download-execution.md) | T1059.001, T1105 | [Keystrokes in Disguise: Forensic Analysis of a Digispark HID Device](https://blog.nviso.eu/2026/10/16/keystrokes-in-disguise-forensic-analysis-of-a-digispark-hid-device/) | — | `CTI-20261017-digispark-01` |
 | [Identify Coruna and DarkSword delivery or collection lookups](hunts/malware-ttps/identify-coruna-and-darksword-delivery-or-collection-lookups.md) | T1189 | [Hunting Coruna and DarkSword iOS exploit pages by what they leave in the browser](https://blog.virustotal.com/2026/12/CorunaDarkSwordiOSDec26_0733860851.html) | Win, Mac | `CTI-20261222-vt-coruna-01` |
 | [Identify renamed SimpleHelp installer executions](hunts/malware-ttps/identify-renamed-simplehelp-installer-executions.md) | T1219, T1036.005 | [CrushFTP Exploit Leads to Data Exfiltration and INC Ransomware](https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/) | Win | `CTI-20261222-crushftp-01` |
+| [Identify the FAC-FATURA MSI launch](hunts/malware-ttps/identify-the-fac-fatura-msi-launch.md) | T1218.007, T1219.002 | [FAC-FATURA: a signed ScreenConnect installer turned into a backdoor](https://medium.com/@sustained_eyes_jellyfish_600/fac-fatura-a-signed-screenconnect-installer-turned-into-a-backdoor-8dcd2257a9c6) | Win | `CTI-20261223-fac-fatura-02` |
 | [Internal connections from hosts running IIS or Java](hunts/malware-ttps/internal-connections-from-hosts-running-iis-or-java.md) | T1090.001, T1572 | [An Analysis of Suo5-Based Tunneling and Pivoting Attack Techniques Through Case Studies](https://asec.ahnlab.com/en/95879/) | — | `CTI-20261017-suo5-03` |
 | [Inventory anthropic.claude-code versions and flag 2.1.313](hunts/malware-ttps/inventory-anthropic-claude-code-versions-and-flag-2-1-313.md) | T1195.002 | [Cursor security notice](https://cursor.com/blog/claude-code-extension-security-notice) | Win \\| Mac \\| Lin | `CTI-20261030-claude-code-ext-02` |
+| [Locate browser collection logs and archives](hunts/malware-ttps/locate-browser-collection-logs-and-archives.md) | T1074.001, T1560 | [An Analysis of Recent ValleyRAT Campaigns](https://www.levelblue.com/blogs/spiderlabs-blog/an-analysis-of-recent-valleyrat-campaigns) | Win | `CTI-20261223-valleyrat-03` |
 | [NVISO demonstration URL in process commands](hunts/malware-ttps/nviso-demonstration-url-in-process-commands.md) | T1059.001, T1105 | [Keystrokes in Disguise: Forensic Analysis of a Digispark HID Device](https://blog.nviso.eu/2026/10/16/keystrokes-in-disguise-forensic-analysis-of-a-digispark-hid-device/) | — | `CTI-20261017-digispark-03` |
 | [Resolve campaign sender, tracking and destination hosts](hunts/malware-ttps/resolve-campaign-sender-tracking-and-destination-hosts.md) | T1566.002, T1204.001 | [High volume phishing campaign uses Microsoft 365 outage lures to target multiple industry sectors](https://www.microsoft.com/en-us/security/blog/2026/11/16/high-volume-phishing-campaign-uses-microsoft-365-outage-lures-target-multiple-industry-sectors-2/) | Win / Mac / Lin | `CTI-20261117-m365-outage-01` |
 | [Resolve re-registered Retadup C2 domains](hunts/malware-ttps/resolve-re-registered-retadup-c2-domains.md) | T1105 | [The Retadup worm revives from old USB drives to download CoffeeLoader](https://www.kaspersky.com/blog/retadup-worm-resurrected-brings-coffeeloader-infections/56677/) | Win / Mac / Lin | `CTI-20261117-retadup-01` |
@@ -558,5 +563,6 @@ Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 | [Sweep Yoba campaign DNS names and bridge peers](hunts/malware-ttps/sweep-yoba-campaign-dns-names-and-bridge-peers.md) | T1071.004, T1090.001, T1572 | [Tricks from the Past deployed via signed ChatGPT and Claude binaries](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/) | Win / Mac / Lin | `CTI-20261028-yoba-01` |
 | [Trace connections to Sogou hijacking and DarkVigil servers](hunts/malware-ttps/trace-connections-to-sogou-hijacking-and-darkvigil-servers.md) | T1659, T1071.001 | [SlippyNunchucks hijacks Sogou Input Method’s brand promotion mechanism to distribute malware](https://www.eset.com/blog/en/research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware/) | Win | `CTI-20261222-slippynunchucks-02` |
 | [Trace DarkVigil staging and bootstrap DNS](hunts/malware-ttps/trace-darkvigil-staging-and-bootstrap-dns.md) | T1105, T1071.001 | [SlippyNunchucks hijacks Sogou Input Method’s brand promotion mechanism to distribute malware](https://www.eset.com/blog/en/research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware/) | Win | `CTI-20261222-slippynunchucks-01` |
+| [Trace ManageEngine installer downloads](hunts/malware-ttps/trace-manageengine-installer-downloads.md) | T1105, T1059.001 | [An Analysis of Recent ValleyRAT Campaigns](https://www.levelblue.com/blogs/spiderlabs-blog/an-analysis-of-recent-valleyrat-campaigns) | Win | `CTI-20261223-valleyrat-02` |
 
 [Back to top](#hunt-index)
