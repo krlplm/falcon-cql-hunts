@@ -1,10 +1,10 @@
 # Hunt index
 
-All **514** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
+All **516** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
 
 Prefer interactive search? Use the [hunt browser](docs/index.html) (live once GitHub Pages is enabled from `/docs`), or search from the command line with `python3 scripts/search.py <term>`.
 
-**Jump to:** [CVE exploitation (122)](#cve) · [Windows (176)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (64)](#network-edge) · [Malware & TTPs (105)](#malware-ttps) · [Back to README](README.md)
+**Jump to:** [CVE exploitation (122)](#cve) · [Windows (176)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (64)](#network-edge) · [Malware & TTPs (107)](#malware-ttps) · [Back to README](README.md)
 
 <a id="cve"></a>
 
@@ -472,7 +472,7 @@ Folder: [`hunts/network-edge/`](hunts/network-edge/)
 
 <a id="malware-ttps"></a>
 
-## Malware & TTPs (105)
+## Malware & TTPs (107)
 
 Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 
@@ -511,6 +511,7 @@ Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 | [Find CyberStrikeAI files and tool hashes](hunts/malware-ttps/find-cyberstrikeai-files-and-tool-hashes.md) | T1105, T1036.005 | [CyberStrikeAI in the wild: the use of AI in real-world attacks on organizations](https://securelist.com/tr/cyberstrikeai-attacks/121715/) | Win / Lin | `CTI-20261103-cyberstrikeai-01` |
 | [Find CyberStrikeAI infrastructure traffic](hunts/malware-ttps/find-cyberstrikeai-infrastructure-traffic.md) | T1071.001, T1105, T1016.001 | [CyberStrikeAI in the wild: the use of AI in real-world attacks on organizations](https://securelist.com/tr/cyberstrikeai-attacks/121715/) | Win / Lin | `CTI-20261103-cyberstrikeai-02` |
 | [Find DNS lookups of Hostile Harbor lure services](hunts/malware-ttps/find-dns-lookups-of-hostile-harbor-lure-services.md) | T1566.002, T1204.001 | [Check Point, Hostile Harbor: The Phishing Kit That Takes Over Microsoft 365 Accounts in 18 Seconds](https://blog.checkpoint.com/email-security/hostile-harbor-the-phishing-kit-that-takes-over-microsoft-365-accounts-in-18-seconds/) | Win / Mac / Lin | `CTI-20261218-hostileharbor-01` |
+| [Find DNS requests for distribution and payload hosts](hunts/malware-ttps/find-dns-requests-for-distribution-and-payload-hosts.md) | T1105 | [November 2026 Infostealer Trend Report](https://asec.ahnlab.com/en/97437/) | Win | `CTI-20261230-asec-infostealer-02` |
 | [Find DNS requests for phishing landing pages](hunts/malware-ttps/find-dns-requests-for-phishing-landing-pages.md) | T1566.002 | [Fake AI Launches, Real Threats: Inside an NVIDIA and OpenAI Phishing Campaign](https://cofense.com/blog/fake-ai-launches,-real-threats-inside-an-nvidia-and-openai-phishing-campaign) | Win, Mac, Lin | `CTI-20261216-cofense-01` |
 | [Find DNS requests for The Com's extension C2](hunts/malware-ttps/find-dns-requests-for-the-com-s-extension-c2.md) | T1071.001, T1176.001 | [The Com's Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement](https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/) | Win, Mac, Lin | `CTI-20261219-unit42-com-01` |
 | [Find endpoint connections to reported campaign IPs](hunts/malware-ttps/find-endpoint-connections-to-reported-campaign-ips.md) | T1071.001, T1090 | [Threat actors use agentic AI tooling to find and abuse exposed secrets](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) | Win / Mac / Lin | `CTI-20261107-artex-01` |
@@ -532,6 +533,7 @@ Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 | [Find non-browser Telegram API DNS](hunts/malware-ttps/find-non-browser-telegram-api-dns.md) | T1567 | [Gorbag: Orcs at the border harvesting intelligence from Ukraine](https://www.welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine/) | Win / Mac / Lin | `CTI-20261105-gorbag-07` |
 | [Find Optimizely incident domains in browser DNS](hunts/malware-ttps/find-optimizely-incident-domains-in-browser-dns.md) | T1189, T1195.002 | [Zscaler — Attackers Exploit Optimizely Flaw To Inject Malicious JavaScript](https://www.zscaler.com/blogs/security-research/attackers-exploit-optimizely-flaw-inject-malicious-javascript) | All | `CTI-20261121-optimizely-01` |
 | [Find pickle payload infrastructure connections](hunts/malware-ttps/find-pickle-payload-infrastructure-connections.md) | T1059.006, T1105, T1059 | [Securelist, 2026](https://securelist.com/python-pickle-exploitation/122317/) | Win / Lin | `CTI-20261217-pickle-01` |
+| [Find processes and modules matching ASEC sample hashes](hunts/malware-ttps/find-processes-and-modules-matching-asec-sample-hashes.md) | T1204.002 | [November 2026 Infostealer Trend Report](https://asec.ahnlab.com/en/97437/) | Win | `CTI-20261230-asec-infostealer-01` |
 | [Find Python HTTP or Playwright automation commands](hunts/malware-ttps/find-python-http-or-playwright-automation-commands.md) | T1059.006, T1059 | [Threat actors use agentic AI tooling to find and abuse exposed secrets](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) | Win / Mac / Lin | `CTI-20261107-artex-04` |
 | [Find Python spawning a shell](hunts/malware-ttps/find-python-spawning-a-shell.md) | T1059.006, T1059.004, T1059.001 | [Securelist, 2026](https://securelist.com/python-pickle-exploitation/122317/) | Lin / Win | `CTI-20261217-pickle-02` |
 | [Find rapid references to secret files](hunts/malware-ttps/find-rapid-references-to-secret-files.md) | T1552.001, T1003.008 | [What defenders need to know about ARTEX, the agentic AI framework threat actors abuse](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Win, Lin | `CTI-20261126-artex-03` |
