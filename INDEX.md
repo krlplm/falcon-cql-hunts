@@ -1,10 +1,10 @@
 # Hunt index
 
-All **516** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
+All **518** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
 
 Prefer interactive search? Use the [hunt browser](docs/index.html) (live once GitHub Pages is enabled from `/docs`), or search from the command line with `python3 scripts/search.py <term>`.
 
-**Jump to:** [CVE exploitation (122)](#cve) · [Windows (176)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (64)](#network-edge) · [Malware & TTPs (107)](#malware-ttps) · [Back to README](README.md)
+**Jump to:** [CVE exploitation (122)](#cve) · [Windows (176)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (64)](#network-edge) · [Malware & TTPs (109)](#malware-ttps) · [Back to README](README.md)
 
 <a id="cve"></a>
 
@@ -472,7 +472,7 @@ Folder: [`hunts/network-edge/`](hunts/network-edge/)
 
 <a id="malware-ttps"></a>
 
-## Malware & TTPs (107)
+## Malware & TTPs (109)
 
 Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 
@@ -490,6 +490,7 @@ Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 | [Detect reverse SSH tunnels forwarding to local port 22](hunts/malware-ttps/detect-reverse-ssh-tunnels-forwarding-to-local-port-22.md) | T1572, T1090.001, T1021.004 | [OSM analysis](https://opensourcemalware.com/blog/trojanized-claude-code-extension-plants-persistent-ssh-backdoor) | Win \\| Mac \\| Lin | `CTI-20261030-claude-code-ext-05` |
 | [Digispark VID/PID seen in USB device connections](hunts/malware-ttps/digispark-vid-pid-seen-in-usb-device-connections.md) | T1200, T1056.001 | [Keystrokes in Disguise: Forensic Analysis of a Digispark HID Device](https://blog.nviso.eu/2026/10/16/keystrokes-in-disguise-forensic-analysis-of-a-digispark-hid-device/) | — | `CTI-20261017-digispark-04` |
 | [Explorer-launched PowerShell download execution](hunts/malware-ttps/explorer-launched-powershell-download-execution.md) | T1059.001, T1105 | [Keystrokes in Disguise: Forensic Analysis of a Digispark HID Device](https://blog.nviso.eu/2026/10/16/keystrokes-in-disguise-forensic-analysis-of-a-digispark-hid-device/) | — | `CTI-20261017-digispark-02` |
+| [Find Ansible install or download attempts for the six reported collections](hunts/malware-ttps/find-ansible-install-or-download-attempts-for-the-six-reported-collections.md) | T1195.001 | [Red Hat Took Ansible Galaxy Offline After Attackers Stole Administrator Credentials and Tokens](https://medium.com/impactershield/red-hat-took-ansible-galaxy-offline-after-attackers-stole-administrator-credentials-and-tokens-5ab7a8bbfb63) | Lin, Mac, Win | `CTI-20261231-ansible-galaxy-01` |
 | [Find Antino and extension SHA-256 sightings](hunts/malware-ttps/find-antino-and-extension-sha-256-sightings.md) | T1176.001, T1105 | [The XG Files: Falcon C2 Flying Under The (Browser) Radar](https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/) | Win / Mac / Lin | `CTI-20261112-falcon-02` |
 | [Find AuroraEx and broker infrastructure lookups](hunts/malware-ttps/find-auroraex-and-broker-infrastructure-lookups.md) | T1476, T1437.001 | [Trading in trouble: GhostBroker roots Android devices while DarkSwordBroker targets iOS](https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/) | Win, Mac | `CTI-20261222-ghostbroker-01` |
 | [Find AWS-reported Cairn IP addresses](hunts/malware-ttps/find-aws-reported-cairn-ip-addresses.md) | T1071, T1190 | [AWS Security Blog — Chinese-nexus actor’s Cairn AI agents found a zero-day on their own](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/) | All | `CTI-20261121-cairn-01` |
@@ -520,6 +521,7 @@ Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 | [Find FAC-FATURA download and relay lookups](hunts/malware-ttps/find-fac-fatura-download-and-relay-lookups.md) | T1219.002 | [FAC-FATURA: a signed ScreenConnect installer turned into a backdoor](https://medium.com/@sustained_eyes_jellyfish_600/fac-fatura-a-signed-screenconnect-installer-turned-into-a-backdoor-8dcd2257a9c6) | Win | `CTI-20261223-fac-fatura-01` |
 | [Find FAC-FATURA instance registration](hunts/malware-ttps/find-fac-fatura-instance-registration.md) | T1112, T1543.003 | [FAC-FATURA: a signed ScreenConnect installer turned into a backdoor](https://medium.com/@sustained_eyes_jellyfish_600/fac-fatura-a-signed-screenconnect-installer-turned-into-a-backdoor-8dcd2257a9c6) | Win | `CTI-20261223-fac-fatura-03` |
 | [Find Falcon infrastructure DNS requests](hunts/malware-ttps/find-falcon-infrastructure-dns-requests.md) | T1071.001, T1105 | [The XG Files: Falcon C2 Flying Under The (Browser) Radar](https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/) | Win / Mac / Lin | `CTI-20261112-falcon-01` |
+| [Find file writes with a reported collection name in the target path](hunts/malware-ttps/find-file-writes-with-a-reported-collection-name-in-the-target-path.md) | T1195.001 | [Red Hat Took Ansible Galaxy Offline After Attackers Stole Administrator Credentials and Tokens](https://medium.com/impactershield/red-hat-took-ansible-galaxy-offline-after-attackers-stole-administrator-credentials-and-tokens-5ab7a8bbfb63) | Lin, Mac, Win | `CTI-20261231-ansible-galaxy-02` |
 | [Find GhostBat C2 and staging connections](hunts/malware-ttps/find-ghostbat-c2-and-staging-connections.md) | T1071.001, T1437 | [Medium — Inside GhostBat: Reversing an Evasive Android MaaS Trojan Dropped via e-Challan Phishing](https://medium.com/@anandgilly1995/inside-ghostbat-reversing-an-evasive-android-maas-trojan-dropped-via-e-challan-phishing-4d5df05e0bd2) | Any sensor with applicable telemetry; desktop scope for files | `CTI-20261104-ghostbat-02` |
 | [Find GhostBat infrastructure DNS requests](hunts/malware-ttps/find-ghostbat-infrastructure-dns-requests.md) | T1071.001, T1437 | [Medium — Inside GhostBat: Reversing an Evasive Android MaaS Trojan Dropped via e-Challan Phishing](https://medium.com/@anandgilly1995/inside-ghostbat-reversing-an-evasive-android-maas-trojan-dropped-via-e-challan-phishing-4d5df05e0bd2) | Any sensor with applicable telemetry; desktop scope for files | `CTI-20261104-ghostbat-01` |
 | [Find GhostBat payload downloads on desktops](hunts/malware-ttps/find-ghostbat-payload-downloads-on-desktops.md) | T1204.002 | [Medium — Inside GhostBat: Reversing an Evasive Android MaaS Trojan Dropped via e-Challan Phishing](https://medium.com/@anandgilly1995/inside-ghostbat-reversing-an-evasive-android-maas-trojan-dropped-via-e-challan-phishing-4d5df05e0bd2) | Any sensor with applicable telemetry; desktop scope for files | `CTI-20261104-ghostbat-03` |
