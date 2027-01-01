@@ -1,14 +1,14 @@
 # Hunt index
 
-All **518** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
+All **526** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
 
 Prefer interactive search? Use the [hunt browser](docs/index.html) (live once GitHub Pages is enabled from `/docs`), or search from the command line with `python3 scripts/search.py <term>`.
 
-**Jump to:** [CVE exploitation (122)](#cve) · [Windows (176)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (64)](#network-edge) · [Malware & TTPs (109)](#malware-ttps) · [Back to README](README.md)
+**Jump to:** [CVE exploitation (125)](#cve) · [Windows (177)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (66)](#network-edge) · [Malware & TTPs (111)](#malware-ttps) · [Back to README](README.md)
 
 <a id="cve"></a>
 
-## CVE exploitation (122)
+## CVE exploitation (125)
 
 Folder: [`hunts/cve/`](hunts/cve/)
 
@@ -93,11 +93,14 @@ Folder: [`hunts/cve/`](hunts/cve/)
 | [Find web workers launching download or discovery utilities](hunts/cve/cve-2026-136716-find-web-workers-launching-download-or-discovery-utilities.md) | T1190, T1105, T1033, T1082 | CVE-2026-136716 | Win, Lin | `CTI-20261128-drupal-02` |
 | [Inventory possible Drupal installations](hunts/cve/cve-2026-136716-inventory-possible-drupal-installations.md) | T1190 | CVE-2026-136716 | Win, Lin | `CTI-20261128-drupal-03` |
 | [Trace shell execution from self-hosted ServiceNow Java workers](hunts/cve/cve-2026-138442-trace-shell-execution-from-self-hosted-servicenow-java-workers.md) | T1190, T1059.004, T1059.003, T1059.001 | CVE-2026-138442 | Lin \| Win | `CTI-20261220-servicenow-01` |
+| [Attribute cloud metadata connections to IIS and its descendants](hunts/cve/cve-2026-142748-attribute-cloud-metadata-connections-to-iis-and-its-descendants.md) | T1552.005 | CVE-2026-142748 | Win | `CTI-20270101-nemesiis-04` |
+| [Correlate IIS compilation with a suspicious shell within 30 seconds](hunts/cve/cve-2026-142748-correlate-iis-compilation-with-a-suspicious-shell-within-30-seconds.md) | T1190, T1059.003, T1059.001 | CVE-2026-142748 | Win | `CTI-20270101-nemesiis-01` |
 | [Find ARTEX command markers](hunts/cve/cve-2026-142748-find-artex-command-markers.md) | T1190, T1059.003 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-01` |
 | [Find ASP.NET compilation artifacts](hunts/cve/cve-2026-142748-find-asp-net-compilation-artifacts.md) | T1190, T1059.005 | CVE-2026-142748 | Win | `CTI-20261211-nemesiis-03` |
 | [Find certutil download or decode from IIS lineage](hunts/cve/cve-2026-142748-find-certutil-download-or-decode-from-iis-lineage.md) | T1105, T1140 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-10` |
 | [Find commands targeting ASP.NET machine keys](hunts/cve/cve-2026-142748-find-commands-targeting-asp-net-machine-keys.md) | T1552.001, T1552.002 | CVE-2026-142748 | Win | `CTI-20261210-nemesiis-03` |
 | [Find connections to reported exploitation IPs](hunts/cve/cve-2026-142748-find-connections-to-reported-exploitation-ips.md) | T1190 | CVE-2026-142748 | Win | `CTI-20261210-nemesiis-01` |
+| [Find IIS child commands referencing machine keys or cloud metadata](hunts/cve/cve-2026-142748-find-iis-child-commands-referencing-machine-keys-or-cloud-metadata.md) | T1552.001, T1552.005 | CVE-2026-142748 | Win | `CTI-20270101-nemesiis-03` |
 | [Find IIS lineage accessing domain shares](hunts/cve/cve-2026-142748-find-iis-lineage-accessing-domain-shares.md) | T1021.002, T1083 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-05` |
 | [Find IIS lineage reconnaissance commands](hunts/cve/cve-2026-142748-find-iis-lineage-reconnaissance-commands.md) | T1190, T1033, T1082, T1049, T1087 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-03` |
 | [Find IIS lineage searching for application secrets](hunts/cve/cve-2026-142748-find-iis-lineage-searching-for-application-secrets.md) | T1552.001, T1083 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-04` |
@@ -141,7 +144,7 @@ Folder: [`hunts/cve/`](hunts/cve/)
 
 <a id="windows"></a>
 
-## Windows (176)
+## Windows (177)
 
 Folder: [`hunts/windows/`](hunts/windows/)
 
@@ -153,6 +156,7 @@ Folder: [`hunts/windows/`](hunts/windows/)
 | [Detect AI-themed loaders loading DLLs from writable directories](hunts/windows/detect-ai-themed-loaders-loading-dlls-from-writable-directories.md) | T1574.002 | [Tricks from the Past deployed via signed ChatGPT and Claude binaries](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/) | Win | `CTI-20261028-yoba-02` |
 | [Detect CrossWeb EX spawning fsquirt](hunts/windows/detect-crossweb-ex-spawning-fsquirt.md) | T1055 | [Securelist — Operation FlashHole: Lazarus breaks security, defies control](https://securelist.com/lazarus-operation-flashhole/121541/) | Win | `CTI-20261022-flashhole-03` |
 | [Detect recursive xcopy staging under Users/Public](hunts/windows/detect-recursive-xcopy-staging-under-users-public.md) | T1025, T1074.001 | [MS 사칭 피싱과 Dead-drop C2 기반 APT37 NarwhalRAT 분석](https://gsc.genians.com/ms-%EC%82%AC%EC%B9%AD-%ED%94%BC%EC%8B%B1%EA%B3%BC-dead-drop-c2-%EA%B8%B0%EB%B0%98-apt37-narwhalrat-%EB%B6%84%EC%84%9D-532ff9fd9f62) | Win | `CTI-20261229-genians-narwhalrat-05` |
+| [Detect rundll32 invoking a remote .camp payload](hunts/windows/detect-rundll32-invoking-a-remote-camp-payload.md) | T1218.011, T1204.004 | [Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns](https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/) | Win | `CTI-20270101-etherhiding-04` |
 | [Detect the reported sample hash](hunts/windows/detect-the-reported-sample-hash.md) | T1105 | [Detecting SilabRAT / SnappyClient C2 Traffic](https://www.netresec.com/?page=Blog&month=2026-12&post=Detecting-SilabRAT-SnappyClient-C2-Traffic) | Win | `CTI-20261215-netresec-03` |
 | [Detect updater-like processes connecting on reported ports (behavioral)](hunts/windows/detect-updater-like-processes-connecting-on-reported-ports-behavioral.md) | T1095, T1571 | [Detecting SilabRAT / SnappyClient C2 Traffic](https://www.netresec.com/?page=Blog&month=2026-12&post=Detecting-SilabRAT-SnappyClient-C2-Traffic) | Win | `CTI-20261215-netresec-04` |
 | [Detect Yoba-style DGA and proxy communication](hunts/windows/detect-yoba-style-dga-and-proxy-communication.md) | T1568.002, T1071.004, T1090.001, T1572 | [Tricks from the Past deployed via signed ChatGPT and Claude binaries](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/) | Win | `CTI-20261028-yoba-03` |
@@ -397,7 +401,7 @@ Folder: [`hunts/identity-cloud/`](hunts/identity-cloud/)
 
 <a id="network-edge"></a>
 
-## Network & edge (64)
+## Network & edge (66)
 
 Folder: [`hunts/network-edge/`](hunts/network-edge/)
 
@@ -414,9 +418,11 @@ Folder: [`hunts/network-edge/`](hunts/network-edge/)
 | [Find connections involving reported C2 IPs](hunts/network-edge/find-connections-involving-reported-c2-ips.md) | T1095 | CVE-2026-0257 | Win \\| Mac \\| Lin | `CTI-20261111-ghostframe-01` |
 | [Find connections involving reported exploitation IPs](hunts/network-edge/find-connections-involving-reported-exploitation-ips.md) | T1190 | CVE-2025-41450 | Win \\| Mac \\| Lin | `CTI-20261110-danfoss-01` |
 | [Find connections involving reported infrastructure](hunts/network-edge/find-connections-involving-reported-infrastructure.md) | T0846 | [The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting](https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/) | Win, Mac, Lin | `CTI-20261201-cyberav3ngers-01` |
+| [Find connections to rotated Aeternum C2 addresses](hunts/network-edge/find-connections-to-rotated-aeternum-c2-addresses.md) | T1071.001 | [Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns](https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/) | Win, Mac, Lin | `CTI-20270101-etherhiding-03` |
 | [Find controller configuration commands in interpreters](hunts/network-edge/find-controller-configuration-commands-in-interpreters.md) | T1059 | [Turning Up the Heat: Inside the Attacks on Europe’s Refrigeration System](https://unit42.paloaltonetworks.com/europes-refrigeration-systems-attacks/) | Win / Mac / Lin | `CTI-20261107-refrigeration-03` |
 | [Find CPconfigdaemon masquerading processes](hunts/network-edge/find-cpconfigdaemon-masquerading-processes.md) | T1036.005 | CVE-2026-109618, CVE-2026-109619, CVE-2026-123039 | Lin | `CTI-20261113-php2shell-gateway-03` |
 | [Find destructive VM power operations in ESXi shell logs](hunts/network-edge/find-destructive-vm-power-operations-in-esxi-shell-logs.md) | T1486, T1489 | [Ransomware at the hypervisor layer: how attackers use ESXi and vCenter features for malicious purposes](https://securelist.com/esxi-ransomware/121959/) | ESXi (external logs) | `CTI-20261114-securelist-esxi-05` |
+| [Find DNS requests for decoded C2 and ClearFake staging domains](hunts/network-edge/find-dns-requests-for-decoded-c2-and-clearfake-staging-domains.md) | T1071.001, T1105 | [Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns](https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/) | Win, Mac, Lin | `CTI-20270101-etherhiding-02` |
 | [Find endpoint connections to or from exploit-attempt IPs](hunts/network-edge/find-endpoint-connections-to-or-from-exploit-attempt-ips.md) | T1190 | CVE-2026-0322 | Win / Mac / Lin | `CTI-20261020-systemweakness-01` |
 | [Find Exchange mailbox permission abuse](hunts/network-edge/find-exchange-mailbox-permission-abuse.md) | T1098.002, T1114.002 | [QUIC and Covert: Novel HTTP/3-Powered RATs Target Southeast Asian Governments](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments/) | Win | `CTI-20261118-unit42-06` |
 | [Find Exchange OWA worker spawning interpreters](hunts/network-edge/find-exchange-owa-worker-spawning-interpreters.md) | T1059.001, T1059.003 | CVE-2026-145693 | Win | `CTI-20261208-exchange-owa-02` |
@@ -472,7 +478,7 @@ Folder: [`hunts/network-edge/`](hunts/network-edge/)
 
 <a id="malware-ttps"></a>
 
-## Malware & TTPs (109)
+## Malware & TTPs (111)
 
 Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 
@@ -486,10 +492,12 @@ Folder: [`hunts/malware-ttps/`](hunts/malware-ttps/)
 | [Detect DNS requests for reported domains](hunts/malware-ttps/detect-dns-requests-for-reported-domains.md) | T1095, T1105 | [Detecting SilabRAT / SnappyClient C2 Traffic](https://www.netresec.com/?page=Blog&month=2026-12&post=Detecting-SilabRAT-SnappyClient-C2-Traffic) | Win, Mac, Lin | `CTI-20261215-netresec-02` |
 | [Detect editor extension hosts spawning backdoor-style shell commands](hunts/malware-ttps/detect-editor-extension-hosts-spawning-backdoor-style-shell-commands.md) | T1059.004, T1059.003, T1059.001, T1059.007, T1016, T1082 | [Phorion advisory](https://phorion.io/blog/offical-claude-code-vsx-compromise/) | Win \\| Mac \\| Lin | `CTI-20261030-claude-code-ext-07` |
 | [Detect editor extension hosts writing SSH keys or autostart items](hunts/malware-ttps/detect-editor-extension-hosts-writing-ssh-keys-or-autostart-items.md) | T1098.004, T1543.001, T1547.001 | [Phorion advisory, Detection Opportunities](https://phorion.io/blog/offical-claude-code-vsx-compromise/) | Win \\| Mac \\| Lin | `CTI-20261030-claude-code-ext-04` |
+| [Detect PHP writes in WordPress must-use plugin directories](hunts/malware-ttps/detect-php-writes-in-wordpress-must-use-plugin-directories.md) | T1505.003 | [Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns](https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/) | Lin, Win | `CTI-20270101-etherhiding-05` |
 | [Detect reported loader and SnappyClient IP connections](hunts/malware-ttps/detect-reported-loader-and-snappyclient-ip-connections.md) | T1095, T1105 | [Detecting SilabRAT / SnappyClient C2 Traffic](https://www.netresec.com/?page=Blog&month=2026-12&post=Detecting-SilabRAT-SnappyClient-C2-Traffic) | Win, Mac, Lin | `CTI-20261215-netresec-01` |
 | [Detect reverse SSH tunnels forwarding to local port 22](hunts/malware-ttps/detect-reverse-ssh-tunnels-forwarding-to-local-port-22.md) | T1572, T1090.001, T1021.004 | [OSM analysis](https://opensourcemalware.com/blog/trojanized-claude-code-extension-plants-persistent-ssh-backdoor) | Win \\| Mac \\| Lin | `CTI-20261030-claude-code-ext-05` |
 | [Digispark VID/PID seen in USB device connections](hunts/malware-ttps/digispark-vid-pid-seen-in-usb-device-connections.md) | T1200, T1056.001 | [Keystrokes in Disguise: Forensic Analysis of a Digispark HID Device](https://blog.nviso.eu/2026/10/16/keystrokes-in-disguise-forensic-analysis-of-a-digispark-hid-device/) | — | `CTI-20261017-digispark-04` |
 | [Explorer-launched PowerShell download execution](hunts/malware-ttps/explorer-launched-powershell-download-execution.md) | T1059.001, T1105 | [Keystrokes in Disguise: Forensic Analysis of a Digispark HID Device](https://blog.nviso.eu/2026/10/16/keystrokes-in-disguise-forensic-analysis-of-a-digispark-hid-device/) | — | `CTI-20261017-digispark-02` |
+| [Find Aeternum payload hashes and repository references](hunts/malware-ttps/find-aeternum-payload-hashes-and-repository-references.md) | T1105 | [Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns](https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/) | Win | `CTI-20270101-etherhiding-01` |
 | [Find Ansible install or download attempts for the six reported collections](hunts/malware-ttps/find-ansible-install-or-download-attempts-for-the-six-reported-collections.md) | T1195.001 | [Red Hat Took Ansible Galaxy Offline After Attackers Stole Administrator Credentials and Tokens](https://medium.com/impactershield/red-hat-took-ansible-galaxy-offline-after-attackers-stole-administrator-credentials-and-tokens-5ab7a8bbfb63) | Lin, Mac, Win | `CTI-20261231-ansible-galaxy-01` |
 | [Find Antino and extension SHA-256 sightings](hunts/malware-ttps/find-antino-and-extension-sha-256-sightings.md) | T1176.001, T1105 | [The XG Files: Falcon C2 Flying Under The (Browser) Radar](https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/) | Win / Mac / Lin | `CTI-20261112-falcon-02` |
 | [Find AuroraEx and broker infrastructure lookups](hunts/malware-ttps/find-auroraex-and-broker-infrastructure-lookups.md) | T1476, T1437.001 | [Trading in trouble: GhostBroker roots Android devices while DarkSwordBroker targets iOS](https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/) | Win, Mac | `CTI-20261222-ghostbroker-01` |
