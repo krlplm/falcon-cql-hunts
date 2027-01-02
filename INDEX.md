@@ -1,14 +1,14 @@
 # Hunt index
 
-All **526** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
+All **531** hunts in this repository, grouped by category. Each row links to the hunt file, which holds the CQL query, tuning notes and triage steps.
 
 Prefer interactive search? Use the [hunt browser](docs/index.html) (live once GitHub Pages is enabled from `/docs`), or search from the command line with `python3 scripts/search.py <term>`.
 
-**Jump to:** [CVE exploitation (125)](#cve) · [Windows (177)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (66)](#network-edge) · [Malware & TTPs (111)](#malware-ttps) · [Back to README](README.md)
+**Jump to:** [CVE exploitation (130)](#cve) · [Windows (177)](#windows) · [Linux & macOS (21)](#linux-macos) · [Identity & cloud (26)](#identity-cloud) · [Network & edge (66)](#network-edge) · [Malware & TTPs (111)](#malware-ttps) · [Back to README](README.md)
 
 <a id="cve"></a>
 
-## CVE exploitation (125)
+## CVE exploitation (130)
 
 Folder: [`hunts/cve/`](hunts/cve/)
 
@@ -95,11 +95,13 @@ Folder: [`hunts/cve/`](hunts/cve/)
 | [Trace shell execution from self-hosted ServiceNow Java workers](hunts/cve/cve-2026-138442-trace-shell-execution-from-self-hosted-servicenow-java-workers.md) | T1190, T1059.004, T1059.003, T1059.001 | CVE-2026-138442 | Lin \| Win | `CTI-20261220-servicenow-01` |
 | [Attribute cloud metadata connections to IIS and its descendants](hunts/cve/cve-2026-142748-attribute-cloud-metadata-connections-to-iis-and-its-descendants.md) | T1552.005 | CVE-2026-142748 | Win | `CTI-20270101-nemesiis-04` |
 | [Correlate IIS compilation with a suspicious shell within 30 seconds](hunts/cve/cve-2026-142748-correlate-iis-compilation-with-a-suspicious-shell-within-30-seconds.md) | T1190, T1059.003, T1059.001 | CVE-2026-142748 | Win | `CTI-20270101-nemesiis-01` |
+| [Detect loads of the reported IIS backdoor DLL](hunts/cve/cve-2026-142748-detect-loads-of-the-reported-iis-backdoor-dll.md) | T1505.004 | CVE-2026-142748 | Win | `CTI-20270102-nemesiis-04` |
 | [Find ARTEX command markers](hunts/cve/cve-2026-142748-find-artex-command-markers.md) | T1190, T1059.003 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-01` |
 | [Find ASP.NET compilation artifacts](hunts/cve/cve-2026-142748-find-asp-net-compilation-artifacts.md) | T1190, T1059.005 | CVE-2026-142748 | Win | `CTI-20261211-nemesiis-03` |
 | [Find certutil download or decode from IIS lineage](hunts/cve/cve-2026-142748-find-certutil-download-or-decode-from-iis-lineage.md) | T1105, T1140 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-10` |
 | [Find commands targeting ASP.NET machine keys](hunts/cve/cve-2026-142748-find-commands-targeting-asp-net-machine-keys.md) | T1552.001, T1552.002 | CVE-2026-142748 | Win | `CTI-20261210-nemesiis-03` |
 | [Find connections to reported exploitation IPs](hunts/cve/cve-2026-142748-find-connections-to-reported-exploitation-ips.md) | T1190 | CVE-2026-142748 | Win | `CTI-20261210-nemesiis-01` |
+| [Find DNS queries for the AdaptixC2 host](hunts/cve/cve-2026-142748-find-dns-queries-for-the-adaptixc2-host.md) | T1071.001 | CVE-2026-142748 | Win | `CTI-20270102-nemesiis-02` |
 | [Find IIS child commands referencing machine keys or cloud metadata](hunts/cve/cve-2026-142748-find-iis-child-commands-referencing-machine-keys-or-cloud-metadata.md) | T1552.001, T1552.005 | CVE-2026-142748 | Win | `CTI-20270101-nemesiis-03` |
 | [Find IIS lineage accessing domain shares](hunts/cve/cve-2026-142748-find-iis-lineage-accessing-domain-shares.md) | T1021.002, T1083 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-05` |
 | [Find IIS lineage reconnaissance commands](hunts/cve/cve-2026-142748-find-iis-lineage-reconnaissance-commands.md) | T1190, T1033, T1082, T1049, T1087 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-03` |
@@ -111,6 +113,7 @@ Folder: [`hunts/cve/`](hunts/cve/)
 | [Find NemesIIS output and follow-on files](hunts/cve/cve-2026-142748-find-nemesiis-output-and-follow-on-files.md) | T1190, T1105, T1547.001, T1068 | CVE-2026-142748 | Win | `CTI-20261227-checkpoint-iis-03` |
 | [Find PrintSpoofer or GodPotato execution](hunts/cve/cve-2026-142748-find-printspoofer-or-godpotato-execution.md) | T1068, T1134.001 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-08` |
 | [Find PrintSpoofer or GodPotato file writes](hunts/cve/cve-2026-142748-find-printspoofer-or-godpotato-file-writes.md) | T1068, T1134.001 | CVE-2026-142748 | Win | `CTI-20261212-iis-artex-09` |
+| [Find registration of MicrosoftEdgeUpdateTask3d3f](hunts/cve/cve-2026-142748-find-registration-of-microsoftedgeupdatetask3d3f.md) | T1053.005 | CVE-2026-142748 | Win | `CTI-20270102-nemesiis-05` |
 | [Find reported NemesIIS payload hashes](hunts/cve/cve-2026-142748-find-reported-nemesiis-payload-hashes.md) | T1190, T1496 | CVE-2026-142748 | Win | `CTI-20261211-nemesiis-01` |
 | [Find reported payload distribution IP connections](hunts/cve/cve-2026-142748-find-reported-payload-distribution-ip-connections.md) | T1190, T1105 | CVE-2026-142748 | Win | `CTI-20261211-nemesiis-02` |
 | [Find reported payloads by SHA-256](hunts/cve/cve-2026-142748-find-reported-payloads-by-sha-256.md) | T1105 | CVE-2026-142748 | Win | `CTI-20261227-checkpoint-iis-01` |
@@ -120,9 +123,11 @@ Folder: [`hunts/cve/`](hunts/cve/)
 | [Identify ARTEX and MinerMonitor task registrations](hunts/cve/cve-2026-142748-identify-artex-and-minermonitor-task-registrations.md) | T1053.005 | CVE-2026-142748 | Win | `CTI-20261227-checkpoint-iis-04` |
 | [Identify Autohunt download and reporting hosts](hunts/cve/cve-2026-142748-identify-autohunt-download-and-reporting-hosts.md) | T1071.001 | CVE-2026-142748 | Win | `CTI-20261222-nemesiis-02` |
 | [Identify IIS connections from NemesIIS honeypot sources](hunts/cve/cve-2026-142748-identify-iis-connections-from-nemesiis-honeypot-sources.md) | T1595.002, T1190 | CVE-2026-142748 | Win | `CTI-20261220-nemesiis-01` |
+| [Locate NemesIIS payloads and staging files](hunts/cve/cve-2026-142748-locate-nemesiis-payloads-and-staging-files.md) | T1505.003, T1105, T1074.001 | CVE-2026-142748 | Win | `CTI-20270102-nemesiis-03` |
 | [Server-side script written by an IIS worker](hunts/cve/cve-2026-142748-server-side-script-written-by-an-iis-worker.md) | T1190, T1505.003 | CVE-2026-142748 | Win | `CTI-20261214-iis-02` |
 | [Spot unexpected VB compilation and command execution under IIS](hunts/cve/cve-2026-142748-spot-unexpected-vb-compilation-and-command-execution-under-iis.md) | T1190, T1027.004, T1059.003, T1059.001, T1033 | CVE-2026-142748 | Win | `CTI-20261220-nemesiis-02` |
 | [Trace contact with payload delivery infrastructure](hunts/cve/cve-2026-142748-trace-contact-with-payload-delivery-infrastructure.md) | T1105 | CVE-2026-142748 | Win | `CTI-20261227-checkpoint-iis-02` |
+| [Trace IIS connections to reported IPv4 peers](hunts/cve/cve-2026-142748-trace-iis-connections-to-reported-ipv4-peers.md) | T1190, T1105 | CVE-2026-142748 | Win | `CTI-20270102-nemesiis-01` |
 | [Find new scripts and executables on MiCollab servers](hunts/cve/cve-2026-146868-find-new-scripts-and-executables-on-micollab-servers.md) | T1105, T1190 | CVE-2026-146868, CVE-2026-155111 | Lin | `CTI-20261221-micollab-02` |
 | [Find shells and utilities beneath MiCollab conferencing services](hunts/cve/cve-2026-146868-find-shells-and-utilities-beneath-micollab-conferencing-services.md) | T1190, T1059.004, T1033, T1105 | CVE-2026-146868, CVE-2026-146888 | Lin | `CTI-20261220-micollab-01` |
 | [Find web or PHP workers spawning shells and utilities](hunts/cve/cve-2026-150630-find-web-or-php-workers-spawning-shells-and-utilities.md) | T1190, T1059.004, T1105, T1082 | CVE-2026-150630 | Lin | `CTI-20261219-qualys-php-01` |
